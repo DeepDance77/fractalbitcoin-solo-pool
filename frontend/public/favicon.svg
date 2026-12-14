@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" width="256" height="256" role="img" aria-label="Fractal Bitcoin Solo Pool">
+  <defs>
+    <radialGradient id="bg" cx="0.5" cy="0.45" r="0.75"><stop offset="0" stop-color="#6d28d9"/><stop offset="0.55" stop-color="#0d1226"/><stop offset="1" stop-color="#05070f"/></radialGradient>
+    <linearGradient id="ring" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ffffff"/><stop offset="0.35" stop-color="#38bdf8"/><stop offset="1" stop-color="#6d28d9"/></linearGradient>
+    <radialGradient id="face" cx="0.38" cy="0.3" r="0.9"><stop offset="0" stop-color="#38bdf8"/><stop offset="1" stop-color="#6d28d9"/></radialGradient>
+    <linearGradient id="wood" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#e0b878"/><stop offset="1" stop-color="#6e4d24"/></linearGradient>
+    <linearGradient id="steel" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f4f7ff"/><stop offset="1" stop-color="#7b86a6"/></linearGradient>
+    <radialGradient id="aura" cx="0.5" cy="0.5" r="0.5"><stop offset="0" stop-color="#38bdf8" stop-opacity="0.55"/><stop offset="1" stop-color="#38bdf8" stop-opacity="0"/></radialGradient>
+    <filter id="sh" x="-30%" y="-30%" width="160%" height="170%"><feDropShadow dx="0" dy="3" stdDeviation="3" flood-color="#000" flood-opacity="0.45"/></filter>
+    <clipPath id="clip"><rect width="256" height="256" rx="56"/></clipPath>
+    <g id="pick"><rect x="121" y="30" width="14" height="200" rx="7" fill="url(#wood)"/><path d="M40 76 Q128 4 216 76 Q128 38 40 76 Z" fill="url(#steel)" stroke="#2a3150" stroke-width="2" stroke-linejoin="round"/></g>
+  </defs>
+  <rect width="256" height="256" rx="56" fill="url(#bg)"/>
+  <g clip-path="url(#clip)">
+    <circle cx="128" cy="128" r="124" fill="url(#aura)"/>
+    <g stroke="#38bdf8" stroke-opacity="0.14" stroke-width="1"><path d="M0 40h256M0 96h256M0 160h256M0 216h256M40 0v256M96 0v256M160 0v256M216 0v256"/></g>
+    <g fill="#ffffff"><circle cx="34" cy="48" r="1.8" fill-opacity="0.8"/><circle cx="222" cy="40" r="2.2" fill-opacity="0.9"/><circle cx="214" cy="212" r="1.6" fill-opacity="0.7"/><circle cx="40" cy="204" r="2" fill-opacity="0.8"/><circle cx="196" cy="94" r="1.2" fill-opacity="0.6"/></g>
+    <g filter="url(#sh)" opacity="0.95"><use href="#pick" transform="rotate(-42 128 128)"/><use href="#pick" transform="rotate(42 128 128)"/></g>
+  </g>
+  <g filter="url(#sh)">
+    <circle cx="128" cy="130" r="66" fill="url(#ring)"/>
+    <circle cx="128" cy="130" r="57" fill="url(#face)"/>
+    <circle cx="128" cy="130" r="57" fill="none" stroke="#ffffff" stroke-opacity="0.55" stroke-width="2"/>
+    <circle cx="128" cy="130" r="51" fill="none" stroke="#000000" stroke-opacity="0.18" stroke-width="2" stroke-dasharray="3 5"/>
+    <path d="M84 112A48 48 0 0 1 144 86" fill="none" stroke="#ffffff" stroke-opacity="0.65" stroke-width="5" stroke-linecap="round"/>
+  </g>
+  <g filter="url(#sh)"><path d="M128.0 90.0L123.2 98.5L132.8 98.5Z M123.2 98.5L118.5 107.0L128.0 107.0Z M132.8 98.5L128.0 107.0L137.5 107.0Z M118.5 107.0L113.8 115.5L123.2 115.5Z M113.8 115.5L109.0 124.0L118.5 124.0Z M123.2 115.5L118.5 124.0L128.0 124.0Z M137.5 107.0L132.8 115.5L142.2 115.5Z M132.8 115.5L128.0 124.0L137.5 124.0Z M142.2 115.5L137.5 124.0L147.0 124.0Z M109.0 124.0L104.2 132.5L113.8 132.5Z M104.2 132.5L99.5 141.0L109.0 141.0Z M113.8 132.5L109.0 141.0L118.5 141.0Z M99.5 141.0L94.8 149.5L104.2 149.5Z M94.8 149.5L90.0 158.0L99.5 158.0Z M104.2 149.5L99.5 158.0L109.0 158.0Z M118.5 141.0L113.8 149.5L123.2 149.5Z M113.8 149.5L109.0 158.0L118.5 158.0Z M123.2 149.5L118.5 158.0L128.0 158.0Z M147.0 124.0L142.2 132.5L151.8 132.5Z M142.2 132.5L137.5 141.0L147.0 141.0Z M151.8 132.5L147.0 141.0L156.5 141.0Z M137.5 141.0L132.8 149.5L142.2 149.5Z M132.8 149.5L128.0 158.0L137.5 158.0Z M142.2 149.5L137.5 158.0L147.0 158.0Z M156.5 141.0L151.8 149.5L161.2 149.5Z M151.8 149.5L147.0 158.0L156.5 158.0Z M161.2 149.5L156.5 158.0L166.0 158.0Z" fill="#ffffff"/></g>
+  <rect x="3" y="3" width="250" height="250" rx="53" fill="none" stroke="#ffffff" stroke-opacity="0.28" stroke-width="2"/>
+</svg>

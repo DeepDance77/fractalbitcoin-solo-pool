@@ -1,0 +1,9 @@
+# Änderungen
+
+## 0.1.0
+Erste Version des Fractal Bitcoin Solo Pools. Der Pool entstand aus dem Bitcoin Solo Pool (Stratum V1, SHA256d, Segwit-Coinbase mit Witness-Commitment, Oberfläche wie die anderen Solo Pools). Die Node ist neu.
+- Node: **Fractal Bitcoin v0.4.0** (Zweig `fractal-29.x`, Fork von Bitcoin Core 29, MIT), aus dem Quellcode gebaut, weil das Projekt nur x86_64-Binaries anbietet (Commit `8c22167f…`, im Bau geprüft). P2P 8333 (Host 8336), RPC 8332 (nie veröffentlicht).
+- Pool-Ports: Dashboard 8788, Stratum 9883.
+- Kette laut Quellcode gelesen: 30-Sekunden-Blöcke, Adressen wie bei Bitcoin (`1…`, `3…`, `bc1q…`; der Pool kann sie nicht von Bitcoin-Adressen unterscheiden), Coinbase-Reife 100 Blöcke (101 Bestätigungen), 8 Nachkommastellen. Merged Mining (AuxPoW) und direkt geschürfte Blöcke haben eigene Schwierigkeit; ein normaler SHA256d-Miner findet nur die direkt geschürften.
+- Dashboard: Kopf „DeepDance Fractal Bitcoin Solo Node“, SHA-256-Hinweis, Projekt-Reiter, Spendenzeile (BCH, DGB, BTC), zweisprachig (DE/EN), eigenes Symbol (Sierpinski-Dreieck, kein offizielles Fractal-Logo).
+- **Nicht geprüft:** Mainnet-Sync, Blockbau im Mainnet, Raspberry Pi, echter Blockfund. Ergebnisse der Läufe gegen die echte Node stehen in `docs/01-messung.md`, sobald sie vorliegen. Nicht als produktionsreif freigegeben. Der Node-Quellcode wurde nicht auf Schadcode geprüft.
