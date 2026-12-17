@@ -45,7 +45,8 @@ test("Node: Hinweisbanner je Zustand", () => {
   assert.match(b({ state: "offline", message: "cannot reach node" })!.text, /cannot reach node/);
   assert.equal(b({ state: "auth_error" })?.tone, "bad");
   assert.equal(b({ state: "starting" })?.tone, "warn");
-  assert.match(b({ state: "syncing", sync_percent_estimate: 42.5 })!.text, /42,5 %/);
+  assert.match(b({ state: "syncing", sync_blocks_percent: 42.5, sync_percent_estimate: 81.6 })!.text, /42,5 %/);
+  assert.doesNotMatch(b({ state: "syncing", sync_blocks_percent: 42.5, sync_percent_estimate: 81.6 })!.text, /81,6/);
   assert.equal(b({ state: "no_peers" })?.tone, "warn");
   assert.match(b({ tip_age_seconds: 3 * 3600 })!.text, /älter als 2 Stunden/);
   assert.equal(nodeView(null).cards.length, 0);
