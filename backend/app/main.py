@@ -14,7 +14,7 @@ Sicherheit:
 # WICHTIG: KEIN "from __future__ import annotations" in dieser Datei. FastAPI loest die Typen der Endpunkt-Parameter
 # (Request, WebSocket) ueber die Modul-Globals auf; sie werden hier erst in create_app importiert. Mit verzoegerten
 # Annotationen hielt FastAPI `request` fuer einen Query-Parameter und antwortete auf jeden /api-Aufruf mit HTTP 422
-# (auf dem Raspberry Pi gemessen, Version 0.1.2).
+# (auf dem Raspberry Pi gemessen, Version 0.1.3).
 import asyncio
 import os
 from typing import Any, Callable
@@ -28,7 +28,7 @@ from .ws import Hub
 
 def build_csp(frame_ancestors_extra: str = "") -> str:
     """Content-Security-Policy fuer die ausgelieferten Dateien. Kein fuehrendes/folgendes Leerzeichen: h11 (uvicorn) lehnt
-    solche Header-Werte mit "Illegal header value" ab (auf dem Pi gemessen, Version 0.1.2: alle Seiten lieferten Fehler 500)."""
+    solche Header-Werte mit "Illegal header value" ab (auf dem Pi gemessen, Version 0.1.3: alle Seiten lieferten Fehler 500)."""
     ancestors = ("'self' " + (frame_ancestors_extra or "").strip()).strip()
     return ("default-src 'self'; connect-src 'self' ws: wss:; img-src 'self' data:; style-src 'self' 'unsafe-inline'; "
             f"frame-ancestors {ancestors}")

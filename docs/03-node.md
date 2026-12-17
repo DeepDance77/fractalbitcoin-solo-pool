@@ -11,7 +11,7 @@ Stand: Die Node wird aus dem Quellcode gebaut (Fractal Bitcoin v0.4.0, MIT). Ob 
 
 - RPC-Port 8332 wird nie veröffentlicht. Veröffentlicht wird nur P2P 8333 (Host-Port 8336).
 - Das Projekt veröffentlicht nur x86_64-Binaries. Deshalb baut GitHub Actions das Image je Architektur nativ (arm64 auf einem ARM-Runner).
-- **Speicherplatz:** Das Projekt nennt 800 GB bis 2 TB für einen vollen Knoten und etwa 300 GB im Prune-Modus. Mit `PRUNE_MB` (Einstellungen) lässt sich Platz sparen; ein geprunter Knoten reicht zum Mining, hält aber nicht die ganze Kette vor.
+- **Speicherplatz:** Das Projekt nennt 800 GB bis 2 TB für einen vollen Knoten und etwa 300 GB im Prune-Modus. Mit dem Prune-Modus (Einstellungen, wirkt nach Neustart der App über `node-tuning.env`) lässt sich Platz sparen; ein geprunter Knoten reicht zum Mining, hält aber nicht die ganze Kette vor.
 - Der Quellcode wurde nicht auf Schadcode geprüft; Release-Signaturen des Projekts wurden nicht geprüft.
 - Beim Start öffnet Core zusätzlich einen internen Anschluss auf P2P-Port+1 (8334). Der RPC-Port 8332 liegt bewusst nicht darauf (siehe Bitcoin-Silver-Pool, Version 0.1.2).
 

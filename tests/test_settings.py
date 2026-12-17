@@ -276,3 +276,18 @@ class SchemaTest(unittest.TestCase):
             finally:
                 env.close()
         asyncio.run(run())
+
+
+class NodeTuningFileTest(unittest.TestCase):
+    def test_changed_node_settings_reach_the_node_file(self):
+        import tempfile
+        from app.settings import NODE_TUNING_FILE, write_node_tuning
+        with tempfile.TemporaryDirectory() as d:
+            self.assertEqual(write_node_tuning(d, {"payout_address": "x"}, {}), [])                       # nichts Node-Bezogenes: keine Datei
+            self.assertFalse(os.path.exists(os.path.join(d, NODE_TUNING_FILE)))
+            self.assertEqual(write_node_tuning(d, {"node_prune_mb": 50000}, {"node_prune_mb": 50000, "node_dbcache_mb": 300}), ["node_prune_mb"])
+            text = open(os.path.join(d, NODE_TUNING_FILE)).read()
+            self.assertEqual(text, "PRUNE_MB=50000\n")                                                     # dbcache wurde nicht angefasst
+            write_node_tuning(d, {"node_dbcache_mb": 3000}, {"node_dbcache_mb": 3000, "node_prune_mb": 50000})
+            self.assertEqual(open(os.path.join(d, NODE_TUNING_FILE)).read(), "DBCACHE_MB=3000\nPRUNE_MB=50000\n")
+            self.assertEqual(oct(os.stat(os.path.join(d, NODE_TUNING_FILE)).st_mode & 0o777), "0o600")

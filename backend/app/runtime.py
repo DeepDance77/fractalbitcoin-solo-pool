@@ -32,7 +32,7 @@ from .events import EventSink
 from .node_status import fetch_node_status, merge_busy
 from .pool_control import LocalPoolControl
 from .service import ApiService
-from .settings import SettingsStore, stratum_config, vardiff_config
+from .settings import SettingsStore, stratum_config, vardiff_config, write_node_tuning
 from .ws import Hub, Publisher
 
 log = logging.getLogger("fbpool.runtime")
@@ -198,6 +198,11 @@ class PoolRuntime:
         if "log_level" in changed:
             logging.getLogger("fbpool").setLevel(self.cfg["log_level"])
             applied.append("log level")
+        try:
+            write_node_tuning(self.secrets_dir, changed, self.cfg)
+        except OSError:
+            log.exception("could not write node tuning file")
+            applied.append("node settings could NOT be saved for the node (see log)")
         restart = sorted({"network", "stratum_port", "node_dbcache_mb", "node_max_connections", "node_prune_mb"} & set(changed))
         return {"applied": applied, "restart_required": restart}
 
