@@ -1,6 +1,7 @@
 # Änderungen
 
 ## 0.1.4
+- Einstellungen zeigen ganz oben die **laufende Version** (auch in `/api/settings` und `/api/health` als `version`), damit man nach einem Update sieht, ob die neue Version wirklich läuft.
 - Beim Start des Pools werden schon gespeicherte Node-Einstellungen (Datenbank-Cache, Verbindungen, Prune) in `node-tuning.env` nachgetragen, sofern sie vom Standard abweichen. Wer in 0.1.2 Werte eingetragen hat, bekommt sie so auch ohne erneutes Speichern. Die Node liest die Datei bei ihrem Start; liest sie sie vor dem Pool, braucht es einen zweiten Neustart.
 
 ## 0.1.3

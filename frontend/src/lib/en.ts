@@ -375,6 +375,8 @@ export const EN: Record<string, string> = {
   "Mehr beschleunigt die Synchronisierung, braucht aber RAM. Ohne eigene Änderung gilt der Wert der Installation (Umbrel/5tratumOS: 1500). Gilt erst nach Neustart der App.": "More speeds up the sync but needs RAM. Without your own change the value of the installation applies (Umbrel/5tratumOS: 1500). Takes effect after the app restarts.",
   "Node: Maximale Verbindungen": "Node: maximum connections",
   "Änderung erst nach Neustart der Node.": "A change takes effect only after the node restarts.",
+  "Laufende Version": "Running version",
+  "Das ist die Version, die gerade im Container läuft. Nach einem Update hier prüfen, ob die neue Version wirklich aktiv ist.": "This is the version currently running in the container. After an update, check here that the new version is really active.",
   "Node: Prune-Modus (Speicher begrenzen)": "Node: prune mode (limit storage)",
   "0 = Prune aus, alle Blöcke behalten. Sonst bleiben nur so viele MB an Blockdateien, ältere werden gelöscht. Das spart Platz, macht den Sync aber nicht schneller. Zurück auf 0 geht nur mit komplettem Neu-Download. Gilt erst nach Neustart der App. Vorschlag: 50000.": "0 = prune off, keep all blocks. Otherwise only this many MB of block files are kept and older ones are deleted. This saves space but does not make the sync faster. Going back to 0 needs a complete re-download. Takes effect after the app restarts. Suggestion: 50000.",
   "Log-Stufe": "Log level",
