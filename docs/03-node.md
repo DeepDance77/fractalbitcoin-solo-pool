@@ -14,3 +14,10 @@ Stand: Die Node wird aus dem Quellcode gebaut (Fractal Bitcoin v0.4.0, MIT). Ob 
 - **Speicherplatz:** Das Projekt nennt 800 GB bis 2 TB für einen vollen Knoten und etwa 300 GB im Prune-Modus. Mit `PRUNE_MB` (Einstellungen) lässt sich Platz sparen; ein geprunter Knoten reicht zum Mining, hält aber nicht die ganze Kette vor.
 - Der Quellcode wurde nicht auf Schadcode geprüft; Release-Signaturen des Projekts wurden nicht geprüft.
 - Beim Start öffnet Core zusätzlich einen internen Anschluss auf P2P-Port+1 (8334). Der RPC-Port 8332 liegt bewusst nicht darauf (siehe Bitcoin-Silver-Pool, Version 0.1.2).
+
+## Sync beschleunigen (nicht gemessen)
+- **Speicher:** NVMe/SSD, nicht Stick oder SD-Karte.
+- **Cache:** `DBCACHE_MB` (Umbrel: 1500) nur für den ersten Sync höher setzen, wenn genug Arbeitsspeicher frei ist.
+- **`ASSUME_VALID`:** Im Quellcode von Fractal v0.4.0 ist `defaultAssumeValid` für Mainnet leer (`src/kernel/chainparams.cpp`). Die Node prüft deshalb alle Skripte ab Block 0, was Tage bis Wochen kosten kann. Mit `ASSUME_VALID=<Blockhash>` lässt sie die Skriptprüfung bis zu diesem Block aus (wie der Standard bei Bitcoin Core). Das ist eine Vertrauensentscheidung: Der Hash muss aus einer Quelle stammen, der du traust (z. B. ein Block-Explorer, mehrere Wochen alt). Ist der Hash nicht Teil der echten Kette, ignoriert die Node die Option. Es gibt keinen von uns geprüften Hash, wir tragen keinen ein.
+- **Weniger Platz, aber nicht schneller:** `PRUNE_MB` spart Plattenplatz, die Node lädt und prüft trotzdem alle Blöcke.
+- **Kein Schnellstart per Snapshot:** Die `assumeutxo`-Einträge in Fractals Quellcode (Höhen 840000, 880000) sind Bitcoins Werte und gehören nicht zur Fractal-Kette. Ein brauchbarer Snapshot ist nicht vorhanden.

@@ -15,6 +15,7 @@ export const NODE_STATE: LabelMap = {
   offline: { text: "Nicht erreichbar", tone: "bad" },
   auth_error: { text: "Zugangsdaten abgelehnt", tone: "bad" },
   starting: { text: "Startet", tone: "warn" },
+  busy: { text: "Beschäftigt", tone: "warn" },
   syncing: { text: "Synchronisiert", tone: "warn" },
   no_peers: { text: "Keine Verbindungen", tone: "warn" },
   synced: { text: "Synchron", tone: "ok" },

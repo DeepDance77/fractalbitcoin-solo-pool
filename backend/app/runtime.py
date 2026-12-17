@@ -29,7 +29,7 @@ from fbcommon.rpc import RpcClient
 from .backup import create_backup
 from .db import Database
 from .events import EventSink
-from .node_status import fetch_node_status
+from .node_status import fetch_node_status, merge_busy
 from .pool_control import LocalPoolControl
 from .service import ApiService
 from .settings import SettingsStore, stratum_config, vardiff_config
@@ -223,7 +223,7 @@ class PoolRuntime:
         while True:
             try:
                 st = await asyncio.to_thread(fetch_node_status, self.rpc, self.clock())
-                self.node = st.to_dict()
+                self.node = merge_busy(self.node, st)
                 self.sink.record_node_status(self.node)
             except asyncio.CancelledError:
                 raise

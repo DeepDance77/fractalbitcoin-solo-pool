@@ -450,4 +450,6 @@ export const EN: Record<string, string> = {
   "Form: Peercoin-Adresse ohne Vorsatz, z. B. P… (Standardadresse) oder pc1… (Bech32). Die Adresse muss zum Mainnet passen.": "Form: Peercoin address without a prefix, e.g. P… (standard address) or pc1… (Bech32). The address must match mainnet.",
   "Im Miner als Benutzername: <Adresse>.<Workername>. Der Pool zahlt immer an die im Dashboard hinterlegte Adresse.": "In the miner as username: <address>.<workername>. The pool always pays to the address saved in the dashboard.",
   "Es gibt keine Pool-Gebühr: Die Belohnung eines gefundenen Blocks geht vollständig an deine Auszahlungsadresse.": "There is no pool fee: the reward of a block found goes entirely to your payout address.",
+  "Beschäftigt": "Busy",
+  "Die Node ist stark ausgelastet (meist beim Synchronisieren) und antwortet verzögert. Sie läuft weiter. Starte sie nicht neu. Die letzten bekannten Werte bleiben stehen.": "The node is under heavy load (usually while syncing) and answers slowly. It keeps running. Do not restart it. The last known values stay on screen.",
 };

@@ -47,6 +47,7 @@ export function nodeView(n: NodeInfo | null): NodeView {
   ];
   let banner: Banner | null = null;
   if (n.state === "offline" || n.state === "auth_error") banner = { tone: "bad", text: tr("Die Fractal-Bitcoin-Node ist nicht erreichbar{detail}. Solange das so ist, gibt es keine Blockvorlagen.", { detail: n.message ? ` (${tr(n.message)})` : "" }) };
+  else if (n.state === "busy") banner = { tone: "warn", text: tr("Die Node ist stark ausgelastet (meist beim Synchronisieren) und antwortet verzögert. Sie läuft weiter. Starte sie nicht neu. Die letzten bekannten Werte bleiben stehen.") };
   else if (n.state === "starting") banner = { tone: "warn", text: tr("Die Node startet noch und lädt ihren Blockindex. Das kann einige Minuten dauern.") };
   else if (n.state === "syncing") banner = { tone: "info", text: tr("Die Node synchronisiert noch ({percent}). Mining beginnt erst danach.", { percent: formatPercent(n.sync_blocks_percent ?? n.sync_percent_estimate, 1) }) };
   else if (n.state === "no_peers") banner = { tone: "warn", text: tr("Die Node hat keine Verbindung zu anderen Nodes. Auf Mainnet liefert sie so keine Blockvorlage.") };

@@ -19,6 +19,9 @@ RPC_ALLOW_IP="${RPC_ALLOW_IP:-172.16.0.0/12,192.168.0.0/16,10.0.0.0/8}"
 DBCACHE_MB="${DBCACHE_MB:-300}"
 MAX_CONNECTIONS="${MAX_CONNECTIONS:-40}"
 PRUNE_MB="${PRUNE_MB:-0}"
+# Optional: Hash eines Blocks, bis zu dem die Node Skript-Signaturen nicht neu prueft (-assumevalid). Beschleunigt den ersten Sync stark.
+# Fractal setzt in seinem Quellcode keinen Standardwert (defaultAssumeValid ist leer), die Node prueft also standardmaessig ALLES ab Block 0.
+ASSUME_VALID="${ASSUME_VALID:-}"
 
 case "$NETWORK" in
   main) NETFLAG="" ;;
@@ -30,6 +33,11 @@ for v in DBCACHE_MB MAX_CONNECTIONS PRUNE_MB; do
   eval "val=\$$v"
   case "$val" in ''|*[!0-9]*) die "$v must be a non-negative integer" ;; esac
 done
+case "$ASSUME_VALID" in
+  '') ;;
+  *[!0-9a-fA-F]*) die "ASSUME_VALID must be a 64 character hex block hash" ;;
+  *) [ "${#ASSUME_VALID}" -eq 64 ] || die "ASSUME_VALID must be a 64 character hex block hash" ;;
+esac
 case "$RPC_ALLOW_IP" in ''|*[!0-9a-fA-F.:/,]*) die "RPC_ALLOW_IP contains invalid characters" ;; esac
 
 mkdir -p "$DATA_DIR" "$SECRETS_DIR"
@@ -78,6 +86,7 @@ done
 IFS="$OLD_IFS"
 [ -n "$NETFLAG" ] && set -- "$@" "$NETFLAG"
 [ "$PRUNE_MB" != "0" ] && set -- "$@" "-prune=$PRUNE_MB"
+[ -n "$ASSUME_VALID" ] && set -- "$@" "-assumevalid=$ASSUME_VALID"
 
 if [ "${FB_DRYRUN:-0}" = "1" ]; then
   echo "DRYRUN: $FB_BIN $*"

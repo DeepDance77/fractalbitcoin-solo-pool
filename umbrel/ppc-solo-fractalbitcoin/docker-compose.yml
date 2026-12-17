@@ -35,6 +35,7 @@ services:
       DBCACHE_MB: "1500"
       MAX_CONNECTIONS: "40"
       PRUNE_MB: "0"
+      ASSUME_VALID: ""
     volumes:
       - ${APP_DATA_DIR}/data/node:/data
       - ${APP_DATA_DIR}/data/secrets:/secrets

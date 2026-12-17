@@ -15,15 +15,18 @@ import time
 from dataclasses import asdict, dataclass, field
 from typing import Any
 
-from fbcommon.rpc import RpcAuthError, RpcClient, RpcConnectionError, RpcError, RpcWarmup
+from fbcommon.rpc import RpcAuthError, RpcClient, RpcConnectionError, RpcError, RpcTimeout, RpcWarmup
 
 SYNC_TOLERANCE_BLOCKS = 2
 STALE_TIP_SECONDS = 2 * 3600
+# Waehrend des ersten Blockladens haelt die Node ihre Sperren lange; Statusabfragen antworten dann oft erst nach vielen Sekunden.
+STATUS_TIMEOUT = 45.0
+OPTIONAL_TIMEOUT = 20.0
 
 
 @dataclass
 class NodeStatus:
-    state: str = "offline"  # offline | auth_error | starting | syncing | no_peers | synced
+    state: str = "offline"  # offline | auth_error | starting | busy | syncing | no_peers | synced
     message: str = ""
     chain: str | None = None
     blocks: int | None = None
@@ -59,7 +62,7 @@ class NodeStatus:
 def _opt(rpc: RpcClient, status: NodeStatus, method: str, params: list | None = None) -> Any:
     """Optionale Abfrage: Fehler fuehren nicht zum Abbruch, nur zu 'degraded'."""
     try:
-        return rpc.call(method, params)
+        return rpc.call(method, params, timeout=OPTIONAL_TIMEOUT)
     except (RpcError, RpcConnectionError, RpcAuthError):
         status.degraded.append(method)
         return None
@@ -68,12 +71,16 @@ def _opt(rpc: RpcClient, status: NodeStatus, method: str, params: list | None = 
 def fetch_node_status(rpc: RpcClient, now: int | None = None) -> NodeStatus:
     st = NodeStatus(updated_at=int(now if now is not None else time.time()))
     try:
-        info = rpc.call("getblockchaininfo")
+        info = rpc.call("getblockchaininfo", None, STATUS_TIMEOUT)
     except RpcWarmup as exc:
         st.state, st.message = "starting", exc.message
         return st
     except RpcAuthError:
         st.state, st.message = "auth_error", "RPC-Zugangsdaten abgelehnt"
+        return st
+    except RpcTimeout as exc:
+        # Die Node nimmt Verbindungen an, antwortet aber nicht rechtzeitig (meist: starker Sync). Das ist nicht "nicht erreichbar".
+        st.state, st.message = "busy", str(exc)
         return st
     except (RpcConnectionError, RpcError) as exc:
         st.state, st.message = "offline", str(exc)
@@ -134,3 +141,15 @@ def fetch_node_status(rpc: RpcClient, now: int | None = None) -> NodeStatus:
     if isinstance(st.tip_age_seconds, int) and st.tip_age_seconds > STALE_TIP_SECONDS and st.state == "synced":
         st.message = "Letzter Block ist aelter als 2 Stunden"
     return st
+
+
+def merge_busy(prev: dict[str, Any] | None, st: NodeStatus) -> dict[str, Any]:
+    """Antwortet die Node nur verzoegert ("busy"), bleiben die letzten bekannten Werte stehen (mit neuem Status und Zeit),
+    statt alles auf "-" zu setzen. Gibt es noch keine Werte, bleibt der Status leer."""
+    cur = st.to_dict()
+    if st.state != "busy" or not prev or prev.get("blocks") is None:
+        return cur
+    out = dict(prev)
+    out.update(state="busy", message=st.message, updated_at=st.updated_at, mining_ready=False,
+               mining_ready_reason="Node antwortet verzoegert (stark ausgelastet)")
+    return out

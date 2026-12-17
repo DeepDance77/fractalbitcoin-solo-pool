@@ -14,7 +14,7 @@ Sicherheit:
 # WICHTIG: KEIN "from __future__ import annotations" in dieser Datei. FastAPI loest die Typen der Endpunkt-Parameter
 # (Request, WebSocket) ueber die Modul-Globals auf; sie werden hier erst in create_app importiert. Mit verzoegerten
 # Annotationen hielt FastAPI `request` fuer einen Query-Parameter und antwortete auf jeden /api-Aufruf mit HTTP 422
-# (auf dem Raspberry Pi gemessen, Version 0.1.1).
+# (auf dem Raspberry Pi gemessen, Version 0.1.2).
 import asyncio
 import os
 from typing import Any, Callable

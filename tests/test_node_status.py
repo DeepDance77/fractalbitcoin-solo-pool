@@ -2,7 +2,10 @@ import unittest
 
 from fake_node import FakeNode, FakeRpcError, PASSWORD, USER, synced_node
 from fbcommon.rpc import RPC_IN_WARMUP, RpcClient
-from app.node_status import fetch_node_status
+import socket
+import threading
+
+from app.node_status import NodeStatus, fetch_node_status, merge_busy
 
 NOW = 1_000_300
 
@@ -74,6 +77,31 @@ class NodeStatusTest(unittest.TestCase):
         with FakeNode() as fake:
             s = fetch_node_status(RpcClient(fake.url, USER, "bad", timeout=2), now=NOW)
             self.assertEqual(s.state, "auth_error")
+
+    def test_timeout_is_busy_not_offline(self):
+        srv = socket.socket(); srv.bind(("127.0.0.1", 0)); srv.listen(5)       # nimmt an, antwortet nie
+        port = srv.getsockname()[1]
+        try:
+            import app.node_status as ns
+            old = ns.STATUS_TIMEOUT
+            ns.STATUS_TIMEOUT = 1.0
+            try:
+                s = fetch_node_status(RpcClient(f"http://127.0.0.1:{port}/", USER, PASSWORD, timeout=1), now=NOW)
+            finally:
+                ns.STATUS_TIMEOUT = old
+        finally:
+            srv.close()
+        self.assertEqual(s.state, "busy")
+        self.assertFalse(s.mining_ready)
+
+    def test_merge_busy_keeps_last_values(self):
+        prev = NodeStatus(state="syncing", blocks=1000, headers=2000, peers=8, updated_at=1).to_dict()
+        busy = NodeStatus(state="busy", message="request timed out", updated_at=99)
+        m = merge_busy(prev, busy)
+        self.assertEqual((m["state"], m["blocks"], m["headers"], m["peers"], m["updated_at"]), ("busy", 1000, 2000, 8, 99))
+        self.assertFalse(m["mining_ready"])
+        self.assertEqual(merge_busy(None, busy)["blocks"], None)                                    # ohne frueheren Stand: leer
+        self.assertEqual(merge_busy(prev, NodeStatus(state="offline"))["state"], "offline")        # echtes offline bleibt offline
 
     def test_offline(self):
         s = fetch_node_status(RpcClient("http://127.0.0.1:1/", USER, PASSWORD, timeout=1), now=NOW)

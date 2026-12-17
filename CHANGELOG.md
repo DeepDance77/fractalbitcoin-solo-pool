@@ -1,5 +1,9 @@
 # Änderungen
 
+## 0.1.2
+- **Node „nicht erreichbar (request timed out)“ behoben:** Beim ersten Sync antwortet die Node auf Statusabfragen oft erst nach vielen Sekunden. Die Abfrage wartet jetzt bis zu 45 s (Zusatzabfragen 20 s). Antwortet die Node trotzdem nicht rechtzeitig, zeigt das Dashboard „Beschäftigt“ und behält die letzten Werte, statt „Nicht erreichbar“ und lauter Striche. „Nicht erreichbar“ bleibt für echte Verbindungsfehler.
+- Neue optionale Einstellung `ASSUME_VALID` (Hash eines Blocks, 64 Hexzeichen) für `-assumevalid`. Fractal setzt im Quellcode keinen Standardwert, die Node prüft deshalb standardmäßig jede Signatur ab Block 0, was den ersten Sync stark verlangsamt. Ohne Eintrag ändert sich nichts. Den Hash muss man aus einer Quelle nehmen, der man traut (Details in `docs/03-node.md`). **Nicht an der echten Node getestet.**
+
 ## 0.1.1
 - Anzeige „Synchronisierung“ korrigiert: Sie zeigt jetzt Blöcke geteilt durch bekannte Blöcke (z. B. 312.812 von 2.388.501 = 13,1 %). Die Schätzung der Node (verificationprogress) stand bei Fractal fälschlich bei 81,64 %, weil sie sich an Zeit und Transaktionszahlen orientiert; sie steht nur noch im Hinweistext.
 

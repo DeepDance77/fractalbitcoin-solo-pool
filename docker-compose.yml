@@ -22,6 +22,7 @@ services:
       DBCACHE_MB: ${DBCACHE_MB:-300}
       MAX_CONNECTIONS: ${MAX_CONNECTIONS:-40}
       PRUNE_MB: ${PRUNE_MB:-0}
+      ASSUME_VALID: ${ASSUME_VALID:-}
     volumes:
       - node-data:/data
       - secrets:/secrets
