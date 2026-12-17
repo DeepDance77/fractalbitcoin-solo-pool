@@ -102,7 +102,7 @@ export const EN: Record<string, string> = {
   "Unbekannt": "Unknown",
   "Node-Status": "Node status",
   "Synchronisierung": "Synchronization",
-  "Schätzung der Node · {blocks} von {headers} Blöcken": "Node estimate · {blocks} of {headers} blocks",
+  "{blocks} von {headers} Blöcken · Schätzung der Node: {estimate}": "{blocks} of {headers} blocks · node estimate: {estimate}",
   "Beste Difficulty seit letztem Block": "Best difficulty since last block",
   "Netzwerk-Difficulty": "Network difficulty",
   "Difficulty des zuletzt gefundenen Blocks, nicht das Ziel des nächsten Blocks": "Difficulty of the most recent block, not the target of the next block",

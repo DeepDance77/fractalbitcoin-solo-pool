@@ -1,5 +1,8 @@
 # Änderungen
 
+## 0.1.1
+- Anzeige „Synchronisierung“ korrigiert: Sie zeigt jetzt Blöcke geteilt durch bekannte Blöcke (z. B. 312.812 von 2.388.501 = 13,1 %). Die Schätzung der Node (verificationprogress) stand bei Fractal fälschlich bei 81,64 %, weil sie sich an Zeit und Transaktionszahlen orientiert; sie steht nur noch im Hinweistext.
+
 ## 0.1.0
 Erste Version des Fractal Bitcoin Solo Pools. Der Pool entstand aus dem Bitcoin Solo Pool (Stratum V1, SHA256d, Segwit-Coinbase mit Witness-Commitment, Oberfläche wie die anderen Solo Pools). Die Node ist neu.
 - Node: **Fractal Bitcoin v0.4.0** (Zweig `fractal-29.x`, Fork von Bitcoin Core 29, MIT), aus dem Quellcode gebaut, weil das Projekt nur x86_64-Binaries anbietet (Commit `8c22167f…`, im Bau geprüft). P2P 8333 (Host 8336), RPC 8332 (nie veröffentlicht).

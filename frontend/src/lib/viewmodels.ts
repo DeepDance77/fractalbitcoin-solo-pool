@@ -27,8 +27,8 @@ export function nodeView(n: NodeInfo | null): NodeView {
   const status = labelOf(NODE_STATE, n.state);
   const cards: Card[] = [
     { key: "status", label: tr("Node-Status"), value: status.text, tone: status.tone, hint: n.message ? tr(n.message) : undefined },
-    { key: "sync", label: tr("Synchronisierung"), value: formatPercent(n.sync_percent_estimate),
-      hint: tr("Schätzung der Node · {blocks} von {headers} Blöcken", { blocks: formatNumber(n.blocks), headers: formatNumber(n.headers) }) },
+    { key: "sync", label: tr("Synchronisierung"), value: formatPercent(n.sync_blocks_percent ?? n.sync_percent_estimate),
+      hint: tr("{blocks} von {headers} Blöcken · Schätzung der Node: {estimate}", { blocks: formatNumber(n.blocks), headers: formatNumber(n.headers), estimate: formatPercent(n.sync_percent_estimate) }) },
     { key: "bestdiff", label: tr("Beste Difficulty seit letztem Block"), value: formatDifficulty(n.round_best?.best_difficulty || null),
       hint: bestHint(n.round_best) },
     { key: "difficulty", label: tr("Netzwerk-Difficulty"), value: formatDifficulty(n.difficulty_tip),
@@ -48,7 +48,7 @@ export function nodeView(n: NodeInfo | null): NodeView {
   let banner: Banner | null = null;
   if (n.state === "offline" || n.state === "auth_error") banner = { tone: "bad", text: tr("Die Fractal-Bitcoin-Node ist nicht erreichbar{detail}. Solange das so ist, gibt es keine Blockvorlagen.", { detail: n.message ? ` (${tr(n.message)})` : "" }) };
   else if (n.state === "starting") banner = { tone: "warn", text: tr("Die Node startet noch und lädt ihren Blockindex. Das kann einige Minuten dauern.") };
-  else if (n.state === "syncing") banner = { tone: "info", text: tr("Die Node synchronisiert noch ({percent}). Mining beginnt erst danach.", { percent: formatPercent(n.sync_percent_estimate, 1) }) };
+  else if (n.state === "syncing") banner = { tone: "info", text: tr("Die Node synchronisiert noch ({percent}). Mining beginnt erst danach.", { percent: formatPercent(n.sync_blocks_percent ?? n.sync_percent_estimate, 1) }) };
   else if (n.state === "no_peers") banner = { tone: "warn", text: tr("Die Node hat keine Verbindung zu anderen Nodes. Auf Mainnet liefert sie so keine Blockvorlage.") };
   else if (n.tip_age_seconds != null && n.tip_age_seconds > STALE_TIP_SECONDS) banner = { tone: "warn", text: tr("Der letzte Block ist älter als 2 Stunden. Prüfe die Verbindung der Node.") };
   const warnings = [n.warnings, ...(n.degraded?.length ? [tr("Nicht abrufbar: {list}", { list: n.degraded.join(", ") })] : [])].filter((w): w is string => !!w);
