@@ -1,5 +1,8 @@
 # Änderungen
 
+## 0.1.4
+- Beim Start des Pools werden schon gespeicherte Node-Einstellungen (Datenbank-Cache, Verbindungen, Prune) in `node-tuning.env` nachgetragen, sofern sie vom Standard abweichen. Wer in 0.1.2 Werte eingetragen hat, bekommt sie so auch ohne erneutes Speichern. Die Node liest die Datei bei ihrem Start; liest sie sie vor dem Pool, braucht es einen zweiten Neustart.
+
 ## 0.1.3
 - **Fehler behoben: Die Einstellungen „Datenbank-Cache“, „Maximale Verbindungen“ und „Speicher begrenzen“ hatten keine Wirkung.** Sie wurden nur im Pool gespeichert, die Node bekam ihre Werte ausschließlich aus dem Compose. Jetzt schreibt der Pool geänderte Werte in `node-tuning.env` (Geheimnis-Ordner), und die Node liest sie beim Start. Es werden nur wirklich geänderte Werte geschrieben, alles andere bleibt wie im Compose (Umbrel: Cache 1500). Die Änderung gilt nach einem Neustart der App. Nur gegen Testläufe geprüft, nicht an der echten Node.
 - „Speicher begrenzen“ heißt jetzt **„Prune-Modus (Speicher begrenzen)“**, mit klarerem Hilfetext (spart Platz, macht den Sync nicht schneller, zurück auf 0 nur mit komplettem Neu-Download).

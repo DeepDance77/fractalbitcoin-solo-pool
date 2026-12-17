@@ -278,6 +278,16 @@ class SchemaTest(unittest.TestCase):
         asyncio.run(run())
 
 
+class NodeTuningStartupTest(unittest.TestCase):
+    def test_non_default_values_are_written_at_start(self):
+        from app.settings import DEFAULTS, NODE_TUNING_ENV, write_node_tuning
+        with tempfile.TemporaryDirectory() as d:
+            cfg = {**DEFAULTS, "node_prune_mb": 5000, "node_dbcache_mb": 2000}                              # so wie bei Nutzern von 0.1.2
+            keys = {k: 1 for k in NODE_TUNING_ENV if cfg.get(k) != DEFAULTS[k]}
+            self.assertEqual(sorted(write_node_tuning(d, keys, cfg)), ["node_dbcache_mb", "node_prune_mb"])
+            self.assertEqual(open(os.path.join(d, "node-tuning.env")).read(), "DBCACHE_MB=2000\nPRUNE_MB=5000\n")
+
+
 class NodeTuningFileTest(unittest.TestCase):
     def test_changed_node_settings_reach_the_node_file(self):
         import tempfile
