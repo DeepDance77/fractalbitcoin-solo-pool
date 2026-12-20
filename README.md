@@ -12,6 +12,8 @@ Eigene Fractal-Bitcoin-Full-Node (FB) mit Stratum-V1-Solo-Mining-Pool für Raspb
 ## Status: in Entwicklung (0.1.0)
 Der Pool entstand aus dem Bitcoin Solo Pool und wurde für Fractal Bitcoin angepasst. Die Node wird aus dem Quellcode gebaut (das Projekt bietet nur x86_64-Binaries). Ob sie startet und ob der Pool gegen die echte Node im Regtest Blöcke findet, zeigen die GitHub-Läufe; Ergebnisse stehen in [`docs/01-messung.md`](docs/01-messung.md). **Nicht gelaufen:** Mainnet-Sync, Mainnet-Blockbau, Raspberry Pi, umbrelOS, 5tratumOS, echter Blockfund. Die Mining-Funktion ist **nicht als produktionsreif freigegeben**. Offene Prüfungen: [`docs/LIVE-CHECKS.md`](docs/LIVE-CHECKS.md). Der Node-Quellcode wurde nicht auf Schadcode geprüft. **Hinweise:** Fractal-Adressen sehen aus wie Bitcoin-Adressen (`1…`, `3…`, `bc1q…`); der Pool kann sie nicht unterscheiden. Merged Mining und direkt geschürfte Blöcke haben getrennte Schwierigkeit; ein Heimminer findet nur direkt geschürfte Blöcke. Die Kette ist groß (Projektangabe 800 GB bis 2 TB, geprunt ca. 300 GB).
 
+**Mainnet (Meldung des Betreibers, 2026-12-20, nicht nachgeprüft):** Node synchronisiert, Blockvorlage im Mainnet (`scripts/gbt_dump.py`) und Miner-Anbindung grün. Kein Blockfund, kein Dauertest; weiterhin nicht produktionsreif freigegeben. Einzelheiten: [`docs/LIVE-CHECKS.md`](docs/LIVE-CHECKS.md).
+
 Läuft neben den anderen Solo Pools (Peercoin, eCash, DigiByte, Bitcoin Cash, BCH2) auf demselben Pi: eigene Ports (Dashboard 8788, Stratum 9883, P2P 8336 auf dem Host).
 
 ## Systemvoraussetzungen

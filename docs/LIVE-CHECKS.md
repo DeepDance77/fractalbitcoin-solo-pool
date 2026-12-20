@@ -19,3 +19,7 @@ Aufruf auf dem Pi: `curl -s https://raw.githubusercontent.com/<OWNER>/fractalbit
 | Reife 100 an der Node | ungeprüft |
 | Echter Blockfund | nicht erfolgt |
 | Hard Forks / Updates des Projekts | Node-Version regelmäßig prüfen (Release v0.4.0: Hard Fork bei Höhe 2.100.000) |
+
+## Im Mainnet gemeldet (Betreiber, Stand 2026-12-20)
+- [x] Node synchronisiert, Blockvorlage im Mainnet (`scripts/gbt_dump.py`) und Miner-Anbindung grün. Quelle: Meldung des Betreibers im Chat („alles erledigt und grün“), **ohne Logs, Messwerte oder Fotos**; von uns nicht nachgeprüft.
+- **Kein Blockfund** gemeldet. Ein Dauertest (mehrere Tage, Neustarts, Node im Rückstand) ist nicht belegt. Der Pool bleibt **nicht produktionsreif freigegeben**.
